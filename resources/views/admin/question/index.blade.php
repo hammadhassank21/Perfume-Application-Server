@@ -1,0 +1,162 @@
+@extends('admin.layouts.main')
+
+@section('section')
+    <style>
+        table tbody tr {
+            display: table-row;
+        }
+    </style>
+
+    <!-- Page Wrapper -->
+    <div class="page-wrapper">
+        <div class="content container-fluid">
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h3 class="page-title">{{ $title ?? '' }}</h3>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="{{ route('admin.dashboard') }}">
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active">{{ $title ?? '' }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- /Page Header -->
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="card customShadow">
+                        <div class="card-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="card-title">
+                                    No. Questions: <span class="text-primary">{{ $list->count() }}</span>
+                                </h3>
+
+                                <!--<a href="{{ route('admin.question.add') }}" class="btn btn-primary btn-rounded">-->
+                                <!--    <i class="fa-solid fa-circle-plus"></i>-->
+                                <!--    Add Question-->
+                                <!--</a>-->
+                            </div>
+                            <div class="row mb-3 mt-3">
+                                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-3">
+                                    <input type="text" id="tableSearch" class="form-control"
+                                        placeholder="Search in table...">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class=" table table-hover table-bordered table-center mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Quiz Title</th>
+                                            <th>Question</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($list as $item)
+                                            <tr>
+                                                <td>
+                                                    {{ $loop->iteration }}
+                                                </td>
+
+                                                <td>
+                                                    {{ $item->quiz->title }}
+                                                </td>
+
+                                                <td>
+                                                    {{ $item->question }}
+                                                </td>
+
+                                                <td>
+                                                    {{-- <a href="{{ route('admin.user.profile', ['id' => $item->id]) }}"
+                                                        type="button" class="btn btn-info btn-sm btn-rounded text-white">
+                                                        <i class="fa-solid fa-circle-info"></i>
+                                                        Profile
+                                                    </a> --}}
+                                                    <a href="{{ route('admin.question.edit', ['id' => $item->id]) }}"
+                                                        class="btn btn-sm btn-success btn-rounded">
+                                                        <i class="fa-regular fa-pen-to-square"></i>
+                                                        Edit
+                                                    </a>
+                                                    <!--<button type="button" class="btn btn-sm btn-danger btn-rounded"-->
+                                                    <!--    data-bs-toggle="modal" data-bs-target="#delete{{ $item->id }}">-->
+                                                    <!--    <i class="fa-regular fa-trash-can"></i>-->
+                                                    <!--    Delete-->
+                                                    <!--</button>-->
+                                                </td>
+                                            </tr>
+
+                                            {{-- Modal For Deletion Of Service  --}}
+                                            <div class="modal fade" id="delete{{ $item->id }}" tabindex="-1"
+                                                aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h3 class="modal-title fs-5" id="exampleModalLabel">
+                                                                {{ ($item->title ?? 'User Name : ') . ' ' . ($item->last_name ?? '') }}
+
+                                                            </h3>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p class="text-danger text-center">
+                                                                Are you sure you want to delete this question?
+                                                            </p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary btn-rounded"
+                                                                data-bs-dismiss="modal">
+                                                                Close
+                                                            </button>
+                                                            <a href="{{ route('admin.question.delete', ['id' => $item->id]) }}"
+                                                                class="btn btn-danger btn-rounded">
+                                                                Yes Delete
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{-- End Modal Of Service  --}}
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- /Page Wrapper -->
+
+
+    <script>
+        $(document).ready(function() {
+            // Event listener for the search box
+            $('#tableSearch').on('input', function() {
+                var searchValue = $(this).val()
+                    .toLowerCase(); // Get the search value and convert to lowercase
+                $('table tbody tr').each(function() {
+                    var rowText = $(this).text().toLowerCase(); // Get the text of each row
+                    // Check if row contains the search value
+                    if (rowText.indexOf(searchValue) !== -1) {
+                        $(this).show(); // Show the row if it matches
+                    } else {
+                        $(this).hide(); // Hide the row if it doesn't match
+                    }
+                });
+            });
+        });
+    </script>
+@endsection
